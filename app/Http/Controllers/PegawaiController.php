@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Pegawai;
+
+class PegawaiController extends Controller
+{
+    public function index()
+    {
+        $employees = Pegawai::all();
+
+        return view('home', ['employees' => $employees]);
+    }
+
+    public function create(Request $request)
+    {
+        $request->validate([
+            'nama' => 'required',
+            'posisi' => 'required',
+            'gaji' => 'required|numeric|min:0'
+        ]);
+
+        Pegawai::create([
+            'nama' => $request->nama,
+            'posisi' => $request->posisi,
+            'gaji' => $request->gaji
+        ]);
+
+        return redirect('/pegawai')->with('status', 'Data berhasil ditambahkan');
+    }
+
+    public function createView()
+    {
+        return view('create');
+    }
+}
